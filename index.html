@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lili & Lulu : Memory Cards Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="main-screen fade-in">
+    <section class="welcome-section">
+      <img src="public/assets/pictures/lili.png" alt="Lili" width="100" />
+      <div class="title">
+        <h2>Lili & Lulu</h2>
+        <h1>Memory Cards Game</h1>
+      </div>
+      <img src="public/assets/pictures/lulu.png" alt="Lulu" width="100" />
+    </section>
+    <section class="card" id="start-section">
+      <div class="back" id="card-back">Click to flip</div>
+      <button class="button-primary front" id="start-button">
+        Start Game
+      </button>
+    </section>
+    <section class='difficulty-selector'>
+      <h3>Select Difficulty</h3>
+      <div class="difficulty-options">
+        <input name="difficulty" checked type="radio" class="button-secondary" data-difficulty="easy" value="easy">Easy
+        👶</input>
+        <input name="difficulty" type="radio" class="button-secondary" data-difficulty="medium" value="medium">Medium
+        🧒</input>
+        <input name="difficulty" type="radio" class="button-secondary" data-difficulty="hard" value="hard">Hard
+        🧑‍🎓</input>
+      </div>
+    </section>
+  </main>
+  <script src="./scripts/index.js" type="module"></script>
+</body>
+
+</html>

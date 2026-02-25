@@ -1,4 +1,5 @@
 import { createCardElement, checkMatch, getCardsByDifficulty, saveScore, getTopScores } from './game.js';
+import { playSound } from './audio.js';
 
 const startSection = document.getElementById('start-section');
 const startButton = document.getElementById('start-button');
@@ -70,15 +71,15 @@ function showGameScreen() {
 
   gameScreen.appendChild(infoContainer);
 
+  const difficulty = getSelectedDifficulty();
+  currentDifficulty = difficulty;
+
   const cardContainer = document.createElement('div');
-  cardContainer.classList.add('card-container');
+  cardContainer.classList.add('card-container', `difficulty-${difficulty}`);
   gameScreen.appendChild(cardContainer);
 
   document.body.appendChild(gameScreen);
   startTimer(timerElement);
-
-  const difficulty = getSelectedDifficulty();
-  currentDifficulty = difficulty;
   const shuffledCards = getCardsByDifficulty(difficulty);
   totalCardCount = shuffledCards.length;
   shuffledCards.forEach((card) => {
@@ -93,6 +94,7 @@ function handleCardClick(cardElement) {
   }
 
   cardElement.classList.add('flipped');
+  playSound('flip');
   selectedCards.push({ element: cardElement, name: cardElement.dataset.name });
   moveCount++;
   updateMoveCount();
@@ -102,6 +104,7 @@ function handleCardClick(cardElement) {
     checkMatch(
       selectedCards,
       (matchedCards) => {
+        playSound('match');
         matchedCards.forEach((card) => card.element.classList.add('correct'));
         selectedCards = [];
         isChecking = false;
@@ -109,10 +112,11 @@ function handleCardClick(cardElement) {
       },
       (unmatchedCards) => {
         setTimeout(() => {
+          playSound('mismatch');
           unmatchedCards.forEach((card) => card.element.classList.remove('flipped'));
           selectedCards = [];
           isChecking = false;
-        }, 1000);
+        }, 800);
       }
     );
   }
@@ -129,6 +133,7 @@ function checkWinCondition() {
 
 function showWinScreen() {
   stopTimer();
+  playSound('win');
   const gameScreen = document.querySelector('.game-screen');
   gameScreen.innerHTML = '';
 
@@ -179,23 +184,47 @@ function showWinScreen() {
   listsContainer.appendChild(makeList('Top 5 by Moves', topByMoves, 'moves'));
   winScreen.appendChild(listsContainer);
 
+  const buttonContainer = document.createElement('div');
+  buttonContainer.classList.add('win-buttons');
+
   const restartButton = document.createElement('button');
-  restartButton.textContent = 'Restart Game';
+  restartButton.textContent = 'Play Again';
   restartButton.classList.add('button-primary');
   restartButton.addEventListener('click', () => {
+    resetGameState();
+    gameScreen.remove();
+    winScreen.remove();
+    showGameScreen();
+  });
+  buttonContainer.appendChild(restartButton);
+
+  const menuButton = document.createElement('button');
+  menuButton.textContent = 'Menu';
+  menuButton.classList.add('button-secondary');
+  menuButton.addEventListener('click', () => {
     location.reload();
   });
-  winScreen.appendChild(restartButton);
+  buttonContainer.appendChild(menuButton);
 
+  winScreen.appendChild(buttonContainer);
   document.body.appendChild(winScreen);
 }
 
+function resetGameState() {
+  moveCount = 0;
+  timePassed = 0;
+  selectedCards = [];
+  isChecking = false;
+}
+
 startSection.addEventListener('click', () => {
+  playSound('flip');
   startSection.classList.add('flipped');
 });
 
 startButton.addEventListener('click', (event) => {
   event.stopPropagation();
+  playSound('click');
   welcomeScreen.style.display = 'none';
   showGameScreen();
 });

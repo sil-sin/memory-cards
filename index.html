@@ -27,12 +27,18 @@
     <section class='difficulty-selector'>
       <h3>Select Difficulty</h3>
       <div class="difficulty-options">
-        <input name="difficulty" checked type="radio" class="button-secondary" data-difficulty="easy" value="easy">Easy
-        👶</input>
-        <input name="difficulty" type="radio" class="button-secondary" data-difficulty="medium" value="medium">Medium
-        🧒</input>
-        <input name="difficulty" type="radio" class="button-secondary" data-difficulty="hard" value="hard">Hard
-        🧑‍🎓</input>
+        <label class="radio-label">
+          <input name="difficulty" checked type="radio" value="easy">
+          <span>Easy 👶</span>
+        </label>
+        <label class="radio-label">
+          <input name="difficulty" type="radio" value="medium">
+          <span>Medium 🧒</span>
+        </label>
+        <label class="radio-label">
+          <input name="difficulty" type="radio" value="hard">
+          <span>Hard 🧑‍🎓</span>
+        </label>
       </div>
     </section>
   </main>
